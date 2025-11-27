@@ -1,0 +1,73 @@
+<!-- nombre, apellidos, direccion, email, edad, dni, password, repite_password -->
+<form [formGroup]="formRegistro" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" formControlName="nombre">
+
+        @if (checkError('nombre', 'required')) {
+        <small>El campo nombre es requerido</small>
+        }
+        @if (checkError('nombre', 'minlength')) {
+        <small>El campo nombre debe tener como mínimo 2 caracteres</small>
+        }
+
+        <!-- @if (checkError('nombre', 'required') || checkError('nombre', 'minlength')) {
+        <p>El campo nombre está fatal</p>
+        } -->
+
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Apellidos</label>
+        <input type="text" class="form-control" formControlName="apellidos">
+        @if(checkError('apellidos', 'required')){
+        <small>El campo apellidos es requerido</small>
+        }
+        @if(checkError('apellidos', 'maxlength')){
+        <small>El campo apellidos debe tener una longitud máxima de 15 caracteres</small>
+        }
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" formControlName="direccion">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Edad</label>
+        <input type="text" class="form-control" formControlName="edad">
+        @if (checkError('edad', 'edadvalidator')) {
+        <small>La edad debe estar entre 18 y 65</small>
+        }
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="text" class="form-control" formControlName="email">
+        @if (checkError('email', 'required')) {
+        <small>El campo email es obligatorio</small>
+        }
+        @if(checkError('email', 'pattern')){
+        <small>El campo email debe tener formato correcto</small>
+        }
+    </div>
+    <div class="mb-3">
+        <label class="form-label">DNI</label>
+        <input type="text" class="form-control" formControlName="dni">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input [type]="togglePassword" class="form-control" formControlName="password">
+        <button (click)="mostrarPassword()">👁️</button>
+        @if (checkError('password', 'required')) {
+        <small>El campo password es obligatorio</small>
+        }
+        @if(checkError('password', 'pattern')){
+        <small>El campo password debe tener formato correcto</small>
+        }
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Repite Password</label>
+        <input type="password" class="form-control" formControlName="repite_password">
+    </div>
+    <input type="submit" value="Enviar" class="btn btn-info" [disabled]="formRegistro.invalid">
+
+</form>
+
+<p>{{ this.formRegistro.valid }}</p>
